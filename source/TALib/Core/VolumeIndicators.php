@@ -66,7 +66,7 @@ class VolumeIndicators extends Core
             $tmp = $high - $low;
             $close = $inClose[$currentBar];
             if ($tmp > 0.0) {
-                $ad += ((($close - $low) - ($high - $close)) / $tmp) * ((double)$inVolume[$currentBar]);
+                $ad += ((($close - $low) - ($high - $close)) / $tmp) * ((float)$inVolume[$currentBar]);
             }
             $outReal[$outIdx++] = $ad;
             $currentBar++;
@@ -120,9 +120,9 @@ class VolumeIndicators extends Core
         $outBegIdx = $startIdx;
         $today = $startIdx - $lookbackTotal;
         $ad = 0.0;
-        $fastK = (2.0 / ((double)($optInFastPeriod + 1)));
+        $fastK = (2.0 / ((float)($optInFastPeriod + 1)));
         $one_minus_fastK = 1.0 - $fastK;
-        $slowK = (2.0 / ((double)($optInSlowPeriod + 1)));
+        $slowK = (2.0 / ((float)($optInSlowPeriod + 1)));
         $one_minus_slowK = 1.0 - $slowK;
         {
             $high = $inHigh[$today];
@@ -130,7 +130,7 @@ class VolumeIndicators extends Core
             $tmp = $high - $low;
             $close = $inClose[$today];
             if ($tmp > 0.0) {
-                $ad += ((($close - $low) - ($high - $close)) / $tmp) * ((double)$inVolume[$today]);
+                $ad += ((($close - $low) - ($high - $close)) / $tmp) * ((float)$inVolume[$today]);
             }
             $today++;
         }
@@ -143,7 +143,7 @@ class VolumeIndicators extends Core
                 $tmp = $high - $low;
                 $close = $inClose[$today];
                 if ($tmp > 0.0) {
-                    $ad += ((($close - $low) - ($high - $close)) / $tmp) * ((double)$inVolume[$today]);
+                    $ad += ((($close - $low) - ($high - $close)) / $tmp) * ((float)$inVolume[$today]);
                 }
                 $today++;
             }
@@ -158,7 +158,7 @@ class VolumeIndicators extends Core
                 $tmp = $high - $low;
                 $close = $inClose[$today];
                 if ($tmp > 0.0) {
-                    $ad += ((($close - $low) - ($high - $close)) / $tmp) * ((double)$inVolume[$today]);
+                    $ad += ((($close - $low) - ($high - $close)) / $tmp) * ((float)$inVolume[$today]);
                 }
                 $today++;
             }

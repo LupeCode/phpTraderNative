@@ -221,13 +221,13 @@ class Core
             $optInFastPeriod = $tempInteger;
         }
         if ($optInSlowPeriod !== 0) {
-            $k1 = (2.0 / ((double)($optInSlowPeriod + 1)));
+            $k1 = (2.0 / ((float)($optInSlowPeriod + 1)));
         } else {
             $optInSlowPeriod = 26;
             $k1 = 0.075;
         }
         if ($optInFastPeriod !== 0) {
-            $k2 = (2.0 / ((double)($optInFastPeriod + 1)));
+            $k2 = (2.0 / ((float)($optInFastPeriod + 1)));
         } else {
             $optInFastPeriod = 12;
             $k2 = 0.15;
@@ -276,7 +276,7 @@ class Core
         }
         //System::arraycopy($fastEMABuffer, $lookbackSignal, $outMACD, 0, ($endIdx - $startIdx) + 1);
         $outMACD = \array_slice($fastEMABuffer, $lookbackSignal, ($endIdx - $startIdx) + 1);
-        $ReturnCode = static::TA_INT_EMA(0, $outNbElement1 - 1, $fastEMABuffer, $optInSignalPeriod_2, (2.0 / ((double)($optInSignalPeriod_2 + 1))), $outBegIdx2, $outNbElement2, $outMACDSignal);
+        $ReturnCode = static::TA_INT_EMA(0, $outNbElement1 - 1, $fastEMABuffer, $optInSignalPeriod_2, (2.0 / ((float)($optInSignalPeriod_2 + 1))), $outBegIdx2, $outNbElement2, $outMACDSignal);
         if ($ReturnCode !== ReturnCode::Success->value) {
             $outBegIdx = 0;
             $outNBElement = 0;
