@@ -499,7 +499,7 @@ class CycleIndicators extends Core
             $imagPart = 0.0;
             $idxothPricePrice = $smoothPrice_Idx;
             for ($i = 0; $i < $DCPeriodInt; $i++) {
-                $tempReal = ((double)$i * $constDeg2RadBy360) / (double)$DCPeriodInt;
+                $tempReal = ((float)$i * $constDeg2RadBy360) / (float)$DCPeriodInt;
                 $tempReal2 = $smoothPrice[$idxothPricePrice];
                 $realPart += sin($tempReal) * $tempReal2;
                 $imagPart += cos($tempReal) * $tempReal2;
@@ -1090,7 +1090,7 @@ class CycleIndicators extends Core
             $imagPart = 0.0;
             $idxothPricePrice = $smoothPrice_Idx;
             for ($i = 0; $i < $DCPeriodInt; $i++) {
-                $tempReal = ((double)$i * $constDeg2RadBy360) / (double)$DCPeriodInt;
+                $tempReal = ((float)$i * $constDeg2RadBy360) / (float)$DCPeriodInt;
                 $tempReal2 = $smoothPrice[$idxothPricePrice];
                 $realPart += sin($tempReal) * $tempReal2;
                 $imagPart += cos($tempReal) * $tempReal2;
@@ -1417,7 +1417,7 @@ class CycleIndicators extends Core
             $imagPart = 0.0;
             $idxothPricePrice = $smoothPrice_Idx;
             for ($i = 0; $i < $DCPeriodInt; $i++) {
-                $tempReal = ((double)$i * $constDeg2RadBy360) / (double)$DCPeriodInt;
+                $tempReal = ((float)$i * $constDeg2RadBy360) / (float)$DCPeriodInt;
                 $tempReal2 = $smoothPrice[$idxothPricePrice];
                 $realPart += sin($tempReal) * $tempReal2;
                 $imagPart += cos($tempReal) * $tempReal2;
@@ -1457,7 +1457,7 @@ class CycleIndicators extends Core
                 $tempReal += $inReal[$idxothPricePrice--];
             }
             if ($DCPeriodInt > 0) {
-                $tempReal /= (double)$DCPeriodInt;
+                $tempReal /= (float)$DCPeriodInt;
             }
             $trendline = (4.0 * $tempReal + 3.0 * $iTrend1 + 2.0 * $iTrend2 + $iTrend3) / 10.0;
             $iTrend3 = $iTrend2;

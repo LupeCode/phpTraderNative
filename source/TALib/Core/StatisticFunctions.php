@@ -139,7 +139,7 @@ class StatisticFunctions extends Core
             $S_y += $y;
         }
         $outIdx = 0;
-        $n = (double)$optInTimePeriod;
+        $n = (float)$optInTimePeriod;
         do {
             $tmp_real = $inReal0[$i];
             if (!(((-0.00000001) < $last_price_x) && ($last_price_x < 0.00000001))) {
@@ -288,11 +288,11 @@ class StatisticFunctions extends Core
             $SumY = 0;
             for ($i = $optInTimePeriod; $i-- != 0;) {
                 $SumY += $tempValue1 = $inReal[$today - $i];
-                $SumXY += (double)$i * $tempValue1;
+                $SumXY += (float)$i * $tempValue1;
             }
             $m = ($optInTimePeriod * $SumXY - $SumX * $SumY) / $Divisor;
-            $b = ($SumY - $m * $SumX) / (double)$optInTimePeriod;
-            $outReal[$outIdx++] = $b + $m * (double)($optInTimePeriod - 1);
+            $b = ($SumY - $m * $SumX) / (float)$optInTimePeriod;
+            $outReal[$outIdx++] = $b + $m * (float)($optInTimePeriod - 1);
             $today++;
         }
         $outBegIdx = $startIdx;
@@ -331,7 +331,7 @@ class StatisticFunctions extends Core
             $SumY = 0;
             for ($i = $optInTimePeriod; $i-- != 0;) {
                 $SumY += $tempValue1 = $inReal[$today - $i];
-                $SumXY += (double)$i * $tempValue1;
+                $SumXY += (float)$i * $tempValue1;
             }
             $m = ($optInTimePeriod * $SumXY - $SumX * $SumY) / $Divisor;
             $outReal[$outIdx++] = atan($m) * (180.0 / 3.14159265358979323846);
@@ -373,10 +373,10 @@ class StatisticFunctions extends Core
             $SumY = 0;
             for ($i = $optInTimePeriod; $i-- != 0;) {
                 $SumY += $tempValue1 = $inReal[$today - $i];
-                $SumXY += (double)$i * $tempValue1;
+                $SumXY += (float)$i * $tempValue1;
             }
             $m = ($optInTimePeriod * $SumXY - $SumX * $SumY) / $Divisor;
-            $outReal[$outIdx++] = ($SumY - $m * $SumX) / (double)$optInTimePeriod;
+            $outReal[$outIdx++] = ($SumY - $m * $SumX) / (float)$optInTimePeriod;
             $today++;
         }
         $outBegIdx = $startIdx;
@@ -415,7 +415,7 @@ class StatisticFunctions extends Core
             $SumY = 0;
             for ($i = $optInTimePeriod; $i-- != 0;) {
                 $SumY += $tempValue1 = $inReal[$today - $i];
-                $SumXY += (double)$i * $tempValue1;
+                $SumXY += (float)$i * $tempValue1;
             }
             $outReal[$outIdx++] = ($optInTimePeriod * $SumXY - $SumX * $SumY) / $Divisor;
             $today++;
@@ -496,11 +496,11 @@ class StatisticFunctions extends Core
             $SumY = 0;
             for ($i = $optInTimePeriod; $i-- != 0;) {
                 $SumY += $tempValue1 = $inReal[$today - $i];
-                $SumXY += (double)$i * $tempValue1;
+                $SumXY += (float)$i * $tempValue1;
             }
             $m = ($optInTimePeriod * $SumXY - $SumX * $SumY) / $Divisor;
-            $b = ($SumY - $m * $SumX) / (double)$optInTimePeriod;
-            $outReal[$outIdx++] = $b + $m * (double)$optInTimePeriod;
+            $b = ($SumY - $m * $SumX) / (float)$optInTimePeriod;
+            $outReal[$outIdx++] = $b + $m * (float)$optInTimePeriod;
             $today++;
         }
         $outBegIdx = $startIdx;

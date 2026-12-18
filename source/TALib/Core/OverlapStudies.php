@@ -288,7 +288,7 @@ class OverlapStudies extends Core
             $tempInt = $lookbackTotal + ($endIdx - $startIdx) + 1;
             $firstEMA = static::double($tempInt);
         }
-        $k = 2.0 / (double)($optInTimePeriod + 1);
+        $k = 2.0 / (float)($optInTimePeriod + 1);
         $ReturnCode = static::TA_INT_EMA(
             $startIdx - $lookbackEMA,
             $endIdx,
@@ -344,7 +344,7 @@ class OverlapStudies extends Core
             $endIdx,
             $inReal,
             $optInTimePeriod,
-            2.0 / (double)($optInTimePeriod + 1),
+            2.0 / (float)($optInTimePeriod + 1),
             $outBegIdx,
             $outNBElement,
             $outReal
@@ -617,7 +617,7 @@ class OverlapStudies extends Core
                 $tempReal += $inReal[$idxothPricePrice--];
             }
             if ($DCPeriodInt > 0) {
-                $tempReal = $tempReal / (double)$DCPeriodInt;
+                $tempReal = $tempReal / (float)$DCPeriodInt;
             }
             $tempReal2 = (4.0 * $tempReal + 3.0 * $iTrend1 + 2.0 * $iTrend2 + $iTrend3) / 10.0;
             $iTrend3 = $iTrend2;
@@ -1865,7 +1865,7 @@ class OverlapStudies extends Core
         }
         $tempInt = $lookbackTotal + ($endIdx - $startIdx) + 1;
         $firstEMA = static::double($tempInt);
-        $k = 2.0 / (double)($optInTimePeriod + 1);
+        $k = 2.0 / (float)($optInTimePeriod + 1);
         $ReturnCode = static::TA_INT_EMA(
             $startIdx - $lookbackEMA * 2,
             $endIdx,

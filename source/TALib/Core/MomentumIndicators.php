@@ -316,7 +316,7 @@ class MomentumIndicators extends Core
         $highestIdx = -1;
         $lowest = 0.0;
         $highest = 0.0;
-        $factor = 100.0 / (double)$optInTimePeriod;
+        $factor = 100.0 / (float)$optInTimePeriod;
         while ($today <= $endIdx) {
             $tmp = $inLow[$today];
             if ($lowestIdx < $trailingIdx) {
@@ -388,7 +388,7 @@ class MomentumIndicators extends Core
         $highestIdx = -1;
         $lowest = 0.0;
         $highest = 0.0;
-        $factor = 100.0 / (double)$optInTimePeriod;
+        $factor = 100.0 / (float)$optInTimePeriod;
         while ($today <= $endIdx) {
             $tmp = $inLow[$today];
             if ($lowestIdx < $trailingIdx) {
@@ -2454,7 +2454,7 @@ class MomentumIndicators extends Core
         $outBegIdx = $startIdx;
         $nbElementToOutput = $endIdx - $startIdx + 1 + $totalLookback;
         $tempBuffer = static::double($nbElementToOutput);
-        $k = 2.0 / (double)($optInTimePeriod + 1);
+        $k = 2.0 / (float)($optInTimePeriod + 1);
         $ReturnCode = static::TA_INT_EMA(
             $startIdx - $totalLookback,
             $endIdx,
